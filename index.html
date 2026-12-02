@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weatherly - your personal weather dashboard">
+    <title>Weatherly | Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Header -->
+        <header class="topbar">
+            <a class="logo" href="#">
+                <span class="logo-icon">☀</span>
+                <span>Weatherly</span>
+            </a>
+
+            <div class="topbar-right">
+                <span class="location-label">YOUR WEATHER, AT A GLANCE</span>
+                <button class="unit-toggle" id="unitToggle">°C</button>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Search section -->
+            <section class="search-section">
+
+                <div>
+                    <p class="eyebrow">WEATHER DASHBOARD</p>
+
+                    <h1>Discover your weather.</h1>
+
+                    <p class="subtitle">
+                        Accurate forecasts, wherever life takes you.
+                    </p>
+                </div>
+
+                <!-- City search and current location -->
+                <div class="search-wrapper">
+
+                    <form class="search-form" id="searchForm">
+
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="text"
+                            id="cityInput"
+                            placeholder="Search city or country in any language..."
+                            aria-label="City or country name"
+                            autocomplete="off"
+                            minlength="2"
+                            required
+                        >
+
+                        <button type="submit" id="searchButton">
+                            Search
+                        </button>
+
+                    </form>
+
+                    <!-- Search results -->
+                    <div
+                        class="search-results"
+                        id="searchResults"
+                        role="listbox"
+                        aria-label="Search results"
+                    ></div>
+
+                    <!-- Current location button -->
+                    <button
+                        type="button"
+                        id="locationButton"
+                        class="location-button"
+                    >
+                        📍 Use my location
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Status message -->
+            <p class="status-message" id="statusMessage" role="status">
+                Search for a city to see its weather.
+            </p>
+
+            <!-- Current and hourly weather -->
+            <section class="weather-layout">
+
+                <article class="current-card">
+
+                    <div class="card-top">
+
+                        <div>
+                            <p class="card-label">CURRENT WEATHER</p>
+
+                            <h2 id="cityName">Your City</h2>
+
+                            <p class="date" id="currentDate">
+                                Local weather
+                            </p>
+                        </div>
+
+                        <span class="weather-icon" id="currentIcon">
+                            ☀️
+                        </span>
+
+                    </div>
+
+                    <div class="temperature-row">
+
+                        <span class="temperature" id="temperature">
+                            --°
+                        </span>
+
+                        <div class="condition-info">
+
+                            <p id="weatherDescription">
+                                Waiting for data
+                            </p>
+
+                            <p class="feels-like">
+                                Feels like
+                                <span id="feelsLike">--°</span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="current-details">
+
+                        <div class="detail-item">
+                            <span class="detail-icon">💧</span>
+
+                            <div>
+                                <p class="detail-label">Humidity</p>
+                                <p class="detail-value" id="humidity">--%</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">💨</span>
+
+                            <div>
+                                <p class="detail-label">Wind speed</p>
+                                <p class="detail-value" id="windSpeed">-- km/h</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">◉</span>
+
+                            <div>
+                                <p class="detail-label">Pressure</p>
+                                <p class="detail-value" id="pressure">-- hPa</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- Hourly forecast -->
+                <article class="side-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="card-label">THE NEXT HOURS</p>
+                            <h2>Hourly forecast</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="hourly-list" id="hourlyForecast">
+                        <p class="empty-state">
+                            Hourly forecast will appear here.
+                        </p>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Daily forecast -->
+            <section class="forecast-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="card-label">PLAN AHEAD</p>
+                        <h2>7-day forecast</h2>
+                    </div>
+
+                </div>
+
+                <div class="daily-grid" id="dailyForecast">
+                    <p class="empty-state">
+                        Your weekly forecast will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                Weatherly
+                <span>•</span>
+                Weather data powered by Open-Meteo
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
